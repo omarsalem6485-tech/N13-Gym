@@ -693,7 +693,7 @@
     <a href="#contact" class="mobile-bottom-bar">Join N13 Gym Now</a>
 
     <!-- Floating WhatsApp -->
-    <a href="https://wa.me/123456789" class="whatsapp-float">
+    <a href="https://wa.me/201090538057" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -949,7 +949,7 @@
                     
                     <div style="margin-top: 40px;">
                         <p><i class="fas fa-location-dot" style="color: var(--accent); width: 25px;"></i> 123 Victory St, Maadi, Cairo, Egypt</p>
-                        <p style="margin: 15px 0;"><i class="fas fa-phone" style="color: var(--accent); width: 25px;"></i> +20 100 123 4567</p>
+                        <p style="margin: 15px 0;"><i class="fas fa-phone" style="color: var(--accent); width: 25px;"></i> +20 109 053 8057</p>
                         <p><i class="fas fa-clock" style="color: var(--accent); width: 25px;"></i> Daily: 6:00 AM - 12:00 AM</p>
                     </div>
 
@@ -960,28 +960,28 @@
                 </div>
                 
                 <div class="contact-form" data-aos="fade-left">
-                    <form>
+                    <form id="whatsappForm">
                         <div class="form-group">
-                            <input type="text" placeholder="Full Name" required>
+                            <input type="text" id="formName" placeholder="Full Name" required>
                         </div>
                         <div class="form-group">
-                            <input type="tel" placeholder="Phone Number" required>
+                            <input type="tel" id="formPhone" placeholder="Phone Number" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="Email Address" required>
+                            <input type="email" id="formEmail" placeholder="Email Address" required>
                         </div>
                         <div class="form-group">
-                            <select required>
+                            <select id="formPlan" required>
                                 <option value="" disabled selected>Choose Plan</option>
-                                <option value="basic">Basic Plan (300 EGP)</option>
-                                <option value="pro">Pro Plan (500 EGP)</option>
-                                <option value="elite">Elite Plan (800 EGP)</option>
+                                <option value="Basic Plan (300 EGP)">Basic Plan (300 EGP)</option>
+                                <option value="Pro Plan (500 EGP)">Pro Plan (500 EGP)</option>
+                                <option value="Elite Plan (800 EGP)">Elite Plan (800 EGP)</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <textarea rows="4" placeholder="Your Message"></textarea>
+                            <textarea rows="4" id="formMessage" placeholder="Your Message"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-submit">Submit Application</button>
+                        <button type="submit" class="btn btn-submit">Send to WhatsApp</button>
                     </form>
                 </div>
             </div>
@@ -1107,19 +1107,35 @@
 
         observer.observe(document.querySelector('.stats-bar'));
 
-        // Form Submit Simulation
-        document.querySelector('form').addEventListener('submit', function(e) {
+        // Form WhatsApp Submission
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            
+            const name = document.getElementById('formName').value;
+            const phone = document.getElementById('formPhone').value;
+            const email = document.getElementById('formEmail').value;
+            const plan = document.getElementById('formPlan').value;
+            const message = document.getElementById('formMessage').value;
+            
+            const whatsappNumber = "201090538057";
+            
+            const text = `*New Membership Request - N13 GYM*%0A%0A` +
+                         `*Name:* ${name}%0A` +
+                         `*Phone:* ${phone}%0A` +
+                         `*Email:* ${email}%0A` +
+                         `*Selected Plan:* ${plan}%0A` +
+                         `*Message:* ${message}`;
+            
+            window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+            
             const btn = this.querySelector('button');
             const originalText = btn.innerText;
-            btn.innerText = "Application Sent!";
+            btn.innerText = "Redirecting...";
             btn.style.background = "#25d366";
-            btn.disabled = true;
             
             setTimeout(() => {
                 btn.innerText = originalText;
                 btn.style.background = "";
-                btn.disabled = false;
                 this.reset();
             }, 3000);
         });
